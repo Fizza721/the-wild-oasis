@@ -9,11 +9,23 @@ const StyledFilter = styled.div`
   padding: 0.4rem;
   display: flex;
   gap: 0.4rem;
+
+  max-width: 100%;
+  overflow-x: auto;
+  flex-shrink: 1;
+
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 `;
 
 const FilterButton = styled.button`
   background-color: var(--color-grey-0);
   border: none;
+  flex-shrink: 0;
+  white-space: nowrap;
 
   ${(props) =>
     props.active &&

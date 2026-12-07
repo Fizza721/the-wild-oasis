@@ -18,11 +18,23 @@ const StyledToday = styled.div`
   gap: 2.4rem;
   grid-column: 1 / span 2;
   padding-top: 2.4rem;
+
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 600px) {
+    grid-column: 1 / -1;
+    padding: 1.6rem;
+    gap: 1.6rem;
+  }
 `;
 
 const TodayList = styled.ul`
   overflow: scroll;
   overflow-x: hidden;
+  min-width: 0;
+  width: 100%;
 
   /* Removing scrollbars for webkit, firefox, and ms, respectively */
   &::-webkit-scrollbar {

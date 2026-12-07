@@ -10,6 +10,14 @@ const Form = styled.form`
       background-color: var(--color-grey-0);
       border: 1px solid var(--color-grey-100);
       border-radius: var(--border-radius-md);
+
+      @media (max-width: 768px) {
+        padding: 2rem;
+      }
+
+      @media (max-width: 480px) {
+        padding: 1.6rem;
+      }
     `}
 
   ${(props) =>
@@ -20,6 +28,7 @@ const Form = styled.form`
     
   overflow: hidden;
   font-size: 1.4rem;
+  box-sizzing: border-box;
 `;
 
 Form.defaultProps = {

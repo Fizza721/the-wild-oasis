@@ -7,6 +7,7 @@ import {
   Tooltip,
 } from "recharts";
 import styled from "styled-components";
+import { useEffect, useState } from "react";
 import { useDarkMode } from "../../context/DarkModeContext";
 
 const ChartBox = styled.div`
@@ -18,12 +19,27 @@ const ChartBox = styled.div`
   padding: 2.4rem 3.2rem;
   grid-column: 3 / span 2;
 
+  min-width: 0;
+  width: 100%;
+  box-sizzing: border-box;
+
   & > *:first-child {
     margin-bottom: 1.6rem;
   }
 
   & .recharts-pie-label-text {
     font-weight: 600;
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    grid-column: 1 / -1;
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    grid-column: 1 / -1;
+    padding: 1.6rem;
   }
 `;
 
@@ -145,19 +161,31 @@ function DurationChart({ confirmedStays }) {
   const startData = isDarkMode ? startDataDark : startDataLight;
   const data = prepareData(startData, confirmedStays);
 
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
+
+  useEffect(() => {
+    function handleResize() {
+      setIsMobile(window.innerWidth <= 600);
+    }
+
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <ChartBox>
       <h2>Stay duration summary</h2>
-      <ResponsiveContainer width="100%" height={240}>
+      <ResponsiveContainer width="100%" height={isMobile ? 320 : 240}>
         <PieChart>
           <Pie
             data={data}
             nameKey="duration"
             dataKey="value"
-            innerRadius={80}
-            outerRadius={110}
-            cx="40%"
-            cy="50%"
+            innerRadius={isMobile ? 50 : 80}
+            outerRadius={isMobile ? 80 : 110}
+            cx="50%"
+            cy={isMobile ? "40%" : "50%"}
             paddingAngle={3}
           >
             {data.map((entry) => (
@@ -170,11 +198,11 @@ function DurationChart({ confirmedStays }) {
           </Pie>
           <Tooltip />
           <Legend
-            verticalAlign="middle"
-            align="right"
-            width="30%"
-            layout="vertical"
-            iconSize={15}
+            verticalAlign={isMobile ? "bottom" : "middle"}
+            align={isMobile ? "center" : "right"}
+            width={isMobile ? undefined : 120}
+            layout={isMobile ? "horizontal" : "vertical"}
+            iconSize={isMobile ? 10 : 15}
             iconType="circle"
           />
         </PieChart>

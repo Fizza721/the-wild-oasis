@@ -14,11 +14,26 @@ import { eachDayOfInterval, format, isSameDay, subDays } from "date-fns";
 
 const StyledSalesChart = styled(DashboardBox)`
   grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+
+  & h2 {
+    font-size: 2rem;
+    margin-bottom: 1.6rem;
+  }
 
   /* Hack to change grid line colors */
   & .recharts-cartesian-grid-horizontal line,
   & .recharts-cartesian-grid-vertical line {
     stroke: var(--color-grey-300);
+  }
+
+  @media (max-width: 600px) {
+    & h2 {
+      font-size: 1.6rem;
+      line-height: 1.4;
+    }
   }
 `;
 
@@ -96,12 +111,14 @@ function SalesChart({ bookings, numDays }) {
         {format(allDates.at(-1), "MMM dd yyyy")}{" "}
       </h2>
 
-      <ResponsiveContainer height={300} width={700}>
+      <ResponsiveContainer height={300} width="100%">
         <AreaChart data={data}>
           <XAxis
             dataKey="label"
-            tick={{ fill: colors.text }}
+            tick={{ fill: colors.text, fontSize: 12 }}
             tickLine={{ stroke: colors.text }}
+            minTickGap={20}
+            interval="preserveStartEnd"
           />
           <YAxis
             unit="$"
